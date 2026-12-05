@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haus of Eva | Handcrafted Scented Candles & Home Fragrance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --card-bg: #FFFFFF;
+      --text-dark: #23201E;
+      --text-muted: #6B645E;
+      --sage: #8FA189;
+      --sage-dark: #73856D;
+      --blush: #E8C7C8;
+      --lavender: #C7B9D1;
+      --border-soft: #EAE3D9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-size: 1.75rem;
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: var(--blush);
+      color: var(--text-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--text-dark);
+      color: #FFFFFF;
+      padding: 0.85rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.25s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--sage-dark);
+    }
+
+    /* Catalog Section */
+    .section {
+      padding: 3.5rem 5%;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(35, 32, 30, 0.06);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      background-color: #EFEAE2;
+    }
+
+    .product-body {
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .scent-badge {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sage-dark);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .price {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .btn-order {
+      background-color: var(--sage);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-order:hover {
+      background-color: var(--sage-dark);
+    }
+
+    /* Custom Souvenirs & Homeware Banner */
+    .souvenir-box {
+      background: linear-gradient(135deg, #F3ECE7 0%, #ECE6F0 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .souvenir-box h3 {
+      font-size: 1.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .souvenir-box p {
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      margin-top: 3rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .social-links {
+      margin-bottom: 0.8rem;
+    }
+
+    .social-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      margin: 0 0.75rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      nav a {
+        margin-left: 0.9rem;
+        font-size: 0.82rem;
+      }
+      .hero {
+        padding: 3.5rem 1.2rem 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand-logo">Haus of Eva</a>
+    <nav>
+      <a href="#candles">Candles</a>
+      <a href="#souvenirs">Souvenirs</a>
+      <a href="#contact">Order</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <span class="hero-tag">Hand-Poured in Cagayan de Oro</span>
+    <h1>Warm scents & sculptural wax for quiet moments.</h1>
+    <p>Artisanal soy candles, floral candle bouquets, and handcrafted home fragrance pieces made in small batches.</p>
+    <a href="#candles" class="btn-primary">Browse Collection</a>
+  </section>
+
+  <!-- Product Catalog -->
+  <section id="candles" class="section">
+    <div class="section-header">
+      <h2>Signature Collection</h2>
+      <p>Click "Order" to message us directly and reserve your scent.</p>
+    </div>
+
+    <div class="product-grid">
+      
+      <!-- Product 1 -->
+      <div class="product-card">
+        <!-- Ilisi ang src="candle1.jpg" sa imong actual photo file name -->
+        <img src="candle1.jpg" alt="Classic Jar Candle" class="product-img" />
+        <div class="product-body">
+          <span class="scent-badge">Vanilla & Warm Amber</span>
+          <h3 class="product-title">Classic Soy Jar Candle</h3>
+          <p class="product-desc">100% soy wax hand-poured in a minimalist vessel. Clean burn for cozy evenings.</p>
+          <div class="product-footer">
+            <span class="price">₱280</span>
+            <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-order">Order Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <img src="candle2.jpg" alt="Floral Candle Bouquet" class="product-img" />
+        <div class="product-body">
+          <span class="scent-badge">Peony & Soft Rose</span>
+          <h3 class="product-title">Floral Candle Bouquet</h3>
+          <p class="product-desc">Sculpted tulip, daisy, and peony wax blooms arranged with dried baby's breath.</p>
+          <div class="product-footer">
+            <span class="price">₱450</span>
+            <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-order">Order Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <img src="candle3.jpg" alt="Sculptural Pillar Candle" class="product-img" />
+        <div class="product-body">
+          <span class="scent-badge">French Lavender & Sage</span>
+          <h3 class="product-title">Ribbed Pillar Candle</h3>
+          <p class="product-desc">Aesthetic centerpiece candle crafted for bedside tables, shelves, and gifting.</p>
+          <div class="product-footer">
+            <span class="price">₱220</span>
+            <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-order">Order Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <img src="candle4.jpg" alt="Aroma Stone & Trinket Dish" class="product-img" />
+        <div class="product-body">
+          <span class="scent-badge">Fresh Bamboo & Linen</span>
+          <h3 class="product-title">Scented Aroma Stone & Tray</h3>
+          <p class="product-desc">Handcrafted plaster diffuser stone paired with a sealed minimalist trinket dish.</p>
+          <div class="product-footer">
+            <span class="price">₱250</span>
+            <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-order">Order Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Custom Event Souvenirs -->
+    <div id="souvenirs" class="souvenir-box">
+      <h3>Custom Event Souvenirs & Bulk Orders</h3>
+      <p>Planning a wedding, birthday, or intimate gathering? We customize mini jar candles, floral wax favors, and personalized tags to match your motif.</p>
+      <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-primary">Inquire for Souvenirs</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="social-links">
+      <a href="https://facebook.com" target="_blank">Facebook</a>
+      <a href="https://instagram.com/haus_of_eva" target="_blank">Instagram (@haus_of_eva)</a>
+    </div>
+    <p>&copy; 2026 Haus of Eva. Handcrafted in Cagayan de Oro, Philippines.</p>
+  </footer>
+
+</body>
+</html>
