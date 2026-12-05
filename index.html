@@ -86,7 +86,8 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       position: relative;
-      padding-bottom: 5px;
+      padding: 0 0 5px 0;
+      line-height: 1;
       cursor: pointer;
       transition: color 0.2s;
       display: inline-flex;
@@ -119,6 +120,8 @@
     /* Shop Dropdown Menu */
     .dropdown-wrapper {
       position: relative;
+      display: inline-flex;
+      align-items: center;
     }
 
     .shop-dropdown-menu {
@@ -182,11 +185,9 @@
       align-items: center;
       padding: 5rem 10%;
       overflow: hidden;
-      /* Soft muted mauve-taupe fallback kung wala pa na-upload ang banner.jpg */
       background: linear-gradient(135deg, #8E7B86 0%, #7F8A76 100%);
     }
 
-    /* Ang actual full-bleed photo (banner.jpg) sa likod — walay blur aron klaro ang photo */
     .editorial-bg-img {
       position: absolute;
       inset: 0;
@@ -197,7 +198,6 @@
       z-index: 1;
     }
 
-    /* Subtle dark-warm gradient sa wala nga kilid aron klaro basahon ang white text */
     .editorial-gradient-overlay {
       position: absolute;
       inset: 0;
@@ -256,7 +256,6 @@
       font-weight: 500;
     }
 
-    /* Sharp-edged transparent outline buttons parehas sa reference */
     .editorial-buttons {
       display: flex;
       gap: 0.9rem;
@@ -880,13 +879,9 @@
 
   <!-- EDITORIAL FULL-BLEED BANNER (MATCHING YOUR REFERENCE) -->
   <section id="home" class="editorial-banner">
-    <!-- Full-width background photo (I-upload ang banner.jpg sa imong GitHub repository) -->
     <img src="banner.jpg" alt="Haus of Eva Non-Toxic Soy Candles" class="editorial-bg-img" onerror="this.style.display='none'; document.getElementById('bannerHint').style.display='block';" />
-    
-    <!-- Subtle gradient sa wala nga kilid para klaro basahon ang white text -->
     <div class="editorial-gradient-overlay"></div>
 
-    <!-- Left-aligned white typography sa ibabaw sa banner -->
     <div class="editorial-content">
       <span class="editorial-kicker">Hand-Poured in Cagayan de Oro</span>
       <h1>Pure, non-toxic<br>scents for quiet<br>moments.</h1>
@@ -917,7 +912,6 @@
         <p>Pili og collection sa ubos, dayon i-click ang product para makita ang full description.</p>
       </div>
 
-      <!-- Collection Filter Pills -->
       <div class="collection-tabs">
         <button type="button" class="filter-btn active" data-filter="all" onclick="filterProducts('all', this)">All Collections</button>
         <button type="button" class="filter-btn" data-filter="bouquet" onclick="filterProducts('bouquet', this)">Scented Candle Bouquet</button>
@@ -926,7 +920,6 @@
         <button type="button" class="filter-btn" data-filter="spray" onclick="filterProducts('spray', this)">Room &amp; Linen Spray</button>
       </div>
 
-      <!-- Product Cards Container -->
       <div id="productGrid" class="product-grid"></div>
     </div>
   </section>
@@ -1044,7 +1037,6 @@
   <script>
     const MESSENGER_LINK = "https://m.me/YOUR_FB_PAGE_USERNAME";
 
-    // Categories: 'bouquet', 'container', 'aroma-stone', 'spray'
     const products = [
       {
         category: "bouquet",
