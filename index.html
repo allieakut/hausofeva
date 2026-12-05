@@ -6,114 +6,180 @@
   <title>Haus of Eva | Handcrafted Scented Candles & Home Fragrance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-cream: #FAF7F2;
+      /* Hayag ug airy palette nga gibase sa imong muted lavender & sage green logo */
+      --bg-light: #FCFBF9;
+      --bg-lavender-tint: #F7F2F5;
+      --bg-sage-tint: #F3F6F1;
       --card-bg: #FFFFFF;
-      --text-dark: #23201E;
-      --text-muted: #6B645E;
-      --sage: #8FA189;
-      --sage-dark: #73856D;
-      --blush: #E8C7C8;
-      --lavender: #C7B9D1;
-      --border-soft: #EAE3D9;
+      --text-dark: #2C272A;
+      --text-muted: #6C6569;
+      
+      /* Logo Colors (Lightened & Balanced) */
+      --mauve: #B689A8;
+      --mauve-dark: #9D6F8F;
+      --sage: #98A787;
+      --sage-dark: #7E8E6D;
+      --border-soft: #ECE4E9;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      scroll-behavior: smooth;
     }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-cream);
+      background-color: var(--bg-light);
       color: var(--text-dark);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    h1, h2, h3, .brand-logo {
+    h1, h2, h3 {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 600;
       letter-spacing: 0.02em;
     }
 
-    /* Navigation */
+    /* Navigation Bar */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(250, 247, 242, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(252, 251, 249, 0.95);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-soft);
-      padding: 1rem 5%;
+      padding: 0.75rem 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .brand-logo {
-      font-size: 1.75rem;
-      color: var(--text-dark);
+    .logo-link {
+      display: flex;
+      align-items: center;
       text-decoration: none;
     }
 
-    nav a {
-      margin-left: 1.5rem;
+    .logo-img {
+      height: 58px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    nav a.nav-tab {
       text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      color: var(--text-dark);
+      font-size: 0.92rem;
       font-weight: 500;
+      position: relative;
+      padding-bottom: 3px;
       transition: color 0.2s;
     }
 
-    nav a:hover {
-      color: var(--text-dark);
+    nav a.nav-tab:hover {
+      color: var(--mauve-dark);
     }
 
-    /* Hero Section */
+    nav a.nav-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--sage);
+      transition: width 0.25s ease;
+    }
+
+    nav a.nav-tab:hover::after {
+      width: 100%;
+    }
+
+    .nav-order-btn {
+      background-color: var(--mauve);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.6rem 1.3rem;
+      border-radius: 50px;
+      transition: background 0.25s, transform 0.15s;
+    }
+
+    .nav-order-btn:hover {
+      background-color: var(--mauve-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Home / Hero Section with Banner Placeholder */
     .hero {
-      text-align: center;
-      padding: 5rem 1.5rem 4rem;
-      max-width: 760px;
+      padding: 3.5rem 6% 4rem;
+      max-width: 1200px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3rem;
+      align-items: center;
     }
 
     .hero-tag {
       display: inline-block;
-      background-color: var(--blush);
-      color: var(--text-dark);
+      background-color: var(--bg-sage-tint);
+      color: var(--sage-dark);
+      border: 1px solid #DCE4D6;
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 0.35rem 0.9rem;
+      padding: 0.35rem 0.95rem;
       border-radius: 50px;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.1rem;
     }
 
-    .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      line-height: 1.15;
+    .hero-text h1 {
+      font-size: clamp(2.5rem, 4.5vw, 3.6rem);
+      line-height: 1.12;
+      color: var(--text-dark);
       margin-bottom: 1rem;
     }
 
-    .hero p {
+    .hero-text h1 span {
+      color: var(--mauve-dark);
+      font-style: italic;
+    }
+
+    .hero-text p {
       color: var(--text-muted);
-      font-size: 1.05rem;
-      margin-bottom: 2rem;
+      font-size: 1rem;
+      margin-bottom: 1.8rem;
+      max-width: 480px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .btn-primary {
-      display: inline-block;
-      background-color: var(--text-dark);
+      background-color: var(--sage);
       color: #FFFFFF;
-      padding: 0.85rem 2rem;
-      border-radius: 6px;
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 0.92rem;
+      font-weight: 600;
       transition: background 0.25s;
     }
 
@@ -121,20 +187,82 @@
       background-color: var(--sage-dark);
     }
 
-    /* Catalog Section */
-    .section {
-      padding: 3.5rem 5%;
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--mauve-dark);
+      border: 1.5px solid var(--mauve);
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.25s;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-lavender-tint);
+    }
+
+    /* Banner Image Placeholder */
+    .hero-banner-wrapper {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--bg-lavender-tint) 0%, var(--bg-sage-tint) 100%);
+      border: 1.5px dashed var(--mauve);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 32px rgba(182, 137, 168, 0.12);
+    }
+
+    .hero-banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-placeholder-text {
+      position: absolute;
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Shop Section */
+    .shop-section {
+      background-color: var(--bg-lavender-tint);
+      padding: 4.5rem 6%;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .container {
       max-width: 1150px;
       margin: 0 auto;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header span {
+      color: var(--sage-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
     }
 
     .section-header h2 {
-      font-size: 2.2rem;
+      font-size: 2.4rem;
+      margin-top: 0.2rem;
       margin-bottom: 0.4rem;
     }
 
@@ -145,14 +273,14 @@
 
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
       gap: 1.8rem;
     }
 
     .product-card {
       background: var(--card-bg);
       border: 1px solid var(--border-soft);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -161,14 +289,14 @@
 
     .product-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 10px 24px rgba(35, 32, 30, 0.06);
+      box-shadow: 0 12px 26px rgba(182, 137, 168, 0.14);
     }
 
     .product-img {
       width: 100%;
-      height: 270px;
+      height: 260px;
       object-fit: cover;
-      background-color: #EFEAE2;
+      background-color: #F4EFEA;
     }
 
     .product-body {
@@ -182,9 +310,9 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--sage-dark);
+      color: var(--mauve-dark);
       font-weight: 600;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.25rem;
     }
 
     .product-title {
@@ -195,7 +323,7 @@
     .product-desc {
       font-size: 0.88rem;
       color: var(--text-muted);
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
       flex-grow: 1;
     }
 
@@ -203,188 +331,301 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 0.8rem;
+      padding-top: 0.85rem;
       border-top: 1px solid var(--border-soft);
     }
 
     .price {
       font-weight: 600;
       font-size: 1.05rem;
+      color: var(--text-dark);
     }
 
-    .btn-order {
+    .btn-order-card {
       background-color: var(--sage);
       color: #FFFFFF;
       text-decoration: none;
       font-size: 0.82rem;
       font-weight: 600;
-      padding: 0.55rem 1rem;
+      padding: 0.55rem 1.05rem;
       border-radius: 6px;
       transition: background 0.2s;
     }
 
-    .btn-order:hover {
+    .btn-order-card:hover {
       background-color: var(--sage-dark);
     }
 
-    /* Custom Souvenirs & Homeware Banner */
-    .souvenir-box {
-      background: linear-gradient(135deg, #F3ECE7 0%, #ECE6F0 100%);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 2.5rem 2rem;
-      text-align: center;
-      margin-top: 2rem;
+    /* About Us Section */
+    .about-section {
+      padding: 4.5rem 6%;
+      background-color: var(--bg-light);
     }
 
-    .souvenir-box h3 {
-      font-size: 1.9rem;
+    .about-grid {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-logo-card {
+      background: linear-gradient(145deg, #FFFFFF 0%, var(--bg-lavender-tint) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+    }
+
+    .about-logo-card img {
+      max-width: 220px;
+      width: 100%;
+      height: auto;
+    }
+
+    .about-content span {
+      color: var(--mauve-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .about-content h2 {
+      font-size: 2.3rem;
+      margin: 0.3rem 0 1rem;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 0.96rem;
+    }
+
+    /* Order / How to Order Section */
+    .order-section {
+      padding: 4rem 6%;
+      background-color: var(--bg-sage-tint);
+      border-top: 1px solid #DCE4D6;
+    }
+
+    .order-card {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 2.8rem 2rem;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(152, 167, 135, 0.12);
+    }
+
+    .order-card h2 {
+      font-size: 2.2rem;
       margin-bottom: 0.6rem;
     }
 
-    .souvenir-box p {
-      max-width: 600px;
-      margin: 0 auto 1.5rem;
+    .order-card p {
       color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto 1.8rem;
       font-size: 0.95rem;
+    }
+
+    .order-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .step-item {
+      background: var(--bg-light);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .step-num {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      border-radius: 50%;
+      background-color: var(--mauve);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-item h4 {
+      font-size: 0.92rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-item p {
+      font-size: 0.8rem;
+      margin-bottom: 0;
     }
 
     /* Footer */
     footer {
+      background-color: #FFFFFF;
       text-align: center;
-      padding: 2.5rem 1.5rem;
+      padding: 2.2rem 1.5rem;
       border-top: 1px solid var(--border-soft);
-      margin-top: 3rem;
       color: var(--text-muted);
       font-size: 0.85rem;
     }
 
     .social-links {
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
     }
 
     .social-links a {
-      color: var(--text-dark);
+      color: var(--mauve-dark);
       text-decoration: none;
-      margin: 0 0.75rem;
-      font-weight: 500;
+      margin: 0 0.8rem;
+      font-weight: 600;
     }
 
-    @media (max-width: 600px) {
-      nav a {
-        margin-left: 0.9rem;
-        font-size: 0.82rem;
+    /* Responsive Mobile Layout */
+    @media (max-width: 820px) {
+      .hero, .about-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
       }
-      .hero {
-        padding: 3.5rem 1.2rem 2.5rem;
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      header {
+        flex-direction: column;
+        gap: 0.7rem;
+        padding: 0.8rem 4%;
+      }
+      nav {
+        gap: 1.1rem;
+        flex-wrap: wrap;
+        justify-content: center;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Navigation Header with Logo & Tabs -->
   <header>
-    <a href="#" class="brand-logo">Haus of Eva</a>
+    <a href="#home" class="logo-link">
+      <!-- I-upload ang imong HOELOGO.png sa GitHub para mo-display diri -->
+      <img src="HOELOGO.png" alt="Haus of Eva Logo" class="logo-img" />
+    </a>
     <nav>
-      <a href="#candles">Candles</a>
-      <a href="#souvenirs">Souvenirs</a>
-      <a href="#contact">Order</a>
+      <a href="#home" class="nav-tab">Home</a>
+      <a href="#shop" class="nav-tab">Shop</a>
+      <a href="#about" class="nav-tab">About Us</a>
+      <a href="#order" class="nav-order-btn">Order Now</a>
     </nav>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <span class="hero-tag">Hand-Poured in Cagayan de Oro</span>
-    <h1>Warm scents & sculptural wax for quiet moments.</h1>
-    <p>Artisanal soy candles, floral candle bouquets, and handcrafted home fragrance pieces made in small batches.</p>
-    <a href="#candles" class="btn-primary">Browse Collection</a>
-  </section>
-
-  <!-- Product Catalog -->
-  <section id="candles" class="section">
-    <div class="section-header">
-      <h2>Signature Collection</h2>
-      <p>Click "Order" to message us directly and reserve your scent.</p>
+  <!-- HOME TAB / SECTION -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <span class="hero-tag">Hand-Poured in Cagayan de Oro</span>
+      <h1>Soft scents & <span>sculpted wax</span> for your space.</h1>
+      <p>Thoughtfully handcrafted soy candles, floral candle bouquets, aroma stones, and bespoke event souvenirs made in small batches.</p>
+      <div class="hero-buttons">
+        <a href="#shop" class="btn-primary">Explore Shop</a>
+        <a href="#order" class="btn-outline">How to Order</a>
+      </div>
     </div>
 
-    <div class="product-grid">
-      
-      <!-- Product 1 -->
-      <div class="product-card">
-        <!-- Ilisi ang src="candle1.jpg" sa imong actual photo file name -->
-        <img src="candle1.jpg" alt="Classic Jar Candle" class="product-img" />
-        <div class="product-body">
-          <span class="scent-badge">Vanilla & Warm Amber</span>
-          <h3 class="product-title">Classic Soy Jar Candle</h3>
-          <p class="product-desc">100% soy wax hand-poured in a minimalist vessel. Clean burn for cozy evenings.</p>
-          <div class="product-footer">
-            <span class="price">₱280</span>
-            <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-order">Order Now</a>
-          </div>
-        </div>
+    <!-- Banner Image Placeholder -->
+    <div class="hero-banner-wrapper">
+      <!-- Ilisi ang banner.jpg sa imong actual banner photo file name -->
+      <img src="banner.jpg" alt="Haus of Eva Candle Collection Banner" class="hero-banner-img" onerror="this.style.display='none'" />
+      <div class="banner-placeholder-text">
+        <strong>Banner Photo Placeholder</strong><br />
+        <span>I-upload ang <code>banner.jpg</code> sa imong GitHub repository</span>
       </div>
-
-      <!-- Product 2 -->
-      <div class="product-card">
-        <img src="candle2.jpg" alt="Floral Candle Bouquet" class="product-img" />
-        <div class="product-body">
-          <span class="scent-badge">Peony & Soft Rose</span>
-          <h3 class="product-title">Floral Candle Bouquet</h3>
-          <p class="product-desc">Sculpted tulip, daisy, and peony wax blooms arranged with dried baby's breath.</p>
-          <div class="product-footer">
-            <span class="price">₱450</span>
-            <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-order">Order Now</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Product 3 -->
-      <div class="product-card">
-        <img src="candle3.jpg" alt="Sculptural Pillar Candle" class="product-img" />
-        <div class="product-body">
-          <span class="scent-badge">French Lavender & Sage</span>
-          <h3 class="product-title">Ribbed Pillar Candle</h3>
-          <p class="product-desc">Aesthetic centerpiece candle crafted for bedside tables, shelves, and gifting.</p>
-          <div class="product-footer">
-            <span class="price">₱220</span>
-            <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-order">Order Now</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Product 4 -->
-      <div class="product-card">
-        <img src="candle4.jpg" alt="Aroma Stone & Trinket Dish" class="product-img" />
-        <div class="product-body">
-          <span class="scent-badge">Fresh Bamboo & Linen</span>
-          <h3 class="product-title">Scented Aroma Stone & Tray</h3>
-          <p class="product-desc">Handcrafted plaster diffuser stone paired with a sealed minimalist trinket dish.</p>
-          <div class="product-footer">
-            <span class="price">₱250</span>
-            <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-order">Order Now</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Custom Event Souvenirs -->
-    <div id="souvenirs" class="souvenir-box">
-      <h3>Custom Event Souvenirs & Bulk Orders</h3>
-      <p>Planning a wedding, birthday, or intimate gathering? We customize mini jar candles, floral wax favors, and personalized tags to match your motif.</p>
-      <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-primary">Inquire for Souvenirs</a>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer id="contact">
-    <div class="social-links">
-      <a href="https://facebook.com" target="_blank">Facebook</a>
-      <a href="https://instagram.com/haus_of_eva" target="_blank">Instagram (@haus_of_eva)</a>
-    </div>
-    <p>&copy; 2026 Haus of Eva. Handcrafted in Cagayan de Oro, Philippines.</p>
-  </footer>
+  <!-- SHOP TAB / SECTION -->
+  <section id="shop" class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span>Our Collection</span>
+        <h2>Shop Handcrafted Pieces</h2>
+        <p>Pili sa among signature scents ug handcrafted home fragrance items.</p>
+      </div>
 
-</body>
-</html>
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <img src="candle1.jpg" alt="Classic Soy Jar Candle" class="product-img" />
+          <div class="product-body">
+            <span class="scent-badge">Vanilla & Warm Amber</span>
+            <h3 class="product-title">Classic Soy Jar Candle</h3>
+            <p class="product-desc">100% soy wax hand-poured in a clean minimalist jar for cozy, relaxing evenings.</p>
+            <div class="product-footer">
+              <span class="price">₱280</span>
+              <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-order-card">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+          <img src="candle2.jpg" alt="Floral Candle Bouquet" class="product-img" />
+          <div class="product-body">
+            <span class="scent-badge">Peony & Soft Rose</span>
+            <h3 class="product-title">Floral Candle Bouquet</h3>
+            <p class="product-desc">Sculpted tulip, daisy, and peony wax blooms arranged with dried baby's breath.</p>
+            <div class="product-footer">
+              <span class="price">₱450</span>
+              <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-order-card">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+          <img src="candle3.jpg" alt="Sculptural Pillar Candle" class="product-img" />
+          <div class="product-body">
+            <span class="scent-badge">French Lavender & Sage</span>
+            <h3 class="product-title">Ribbed Pillar Candle</h3>
+            <p class="product-desc">Aesthetic sculptural pillar candle ideal for bedside tables, shelves, and gifting.</p>
+            <div class="product-footer">
+              <span class="price">₱220</span>
+              <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-order-card">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+          <img src="candle4.jpg" alt="Scented Aroma Stone & Tray" class="product-img" />
+          <div class="product-body">
+            <span class="scent-badge">Fresh Bamboo & Linen</span>
+            <h3 class="product-title">Aroma Stone & Trinket Tray</h3>
+            <p class="product-desc">Handcrafted scented plaster diffuser stone paired with a minimalist white trinket dish.</p>
+            <div class="product-footer">
+              <span class="price">₱250</span>
+              <a href="https://m.me/YOUR_FB_PAGE_USERNAME" target="_blank" class="btn-order-card">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US TAB
